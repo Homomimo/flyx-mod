@@ -16,6 +16,7 @@ import type {
   ForwardMutationPayload,
   UpdatePasswordPayload,
   BackupImportPayload,
+  BackupImportResult,
   NodeMetricApiItem,
   TunnelMetricApiItem,
   ServiceMonitorApiItem,
@@ -150,6 +151,13 @@ export const getNodeList = () => Network.post<NodeApiItem[]>("/node/list");
 /** Each node's traffic in its current period (from its reset day, panel time zone), corrected: id → [in, out]. */
 export const getNodeMonthTraffic = () =>
   Network.post<Record<string, [number, number]>>("/node/traffic/month", {
+    tzOffset: -new Date().getTimezoneOffset(),
+  });
+/** Historical traffic (hour/day/month) for one server (nodeId > 0) or all servers (nodeId = 0). */
+export const getNodeTrafficHistory = (nodeId: number, range: SubTrafficRange) =>
+  Network.post<SubTraffic>("/node/traffic/history", {
+    nodeId,
+    range,
     tzOffset: -new Date().getTimezoneOffset(),
   });
 export const getDashboardNodeExpiryList = () =>
@@ -687,7 +695,7 @@ export const exportBackup = async (types: string[] = []) => {
 };
 
 export const importBackup = (data: BackupImportPayload) =>
-  Network.post("/backup/import", data);
+  Network.post<BackupImportResult>("/backup/import", data);
 
 export interface AnnouncementData {
   content: string;
