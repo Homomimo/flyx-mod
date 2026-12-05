@@ -51,9 +51,9 @@ Administrators can see live upload and download rates in the subscription list a
 
 - **Multi-Kernel Deployment & Port 443 SNI Multiplexing**: Install and manage **Xray**, **sing-box**, **Snell v4 / v5**, and **Mieru (`mita`)** per server (two-column kernel cards, one-click dark terminal logs & restart, segmented agent install modal) with one-click presets for VLESS Reality (post-quantum & `xver`), Hysteria2 (port hopping / Salamander obfs), TUIC, AnyTLS, NaïveProxy, ShadowTLS, Shadowsocks / SS2022, and Mieru. Supports TCP/UDP L4 port sharing, custom share port overrides, and **agent-native TCP SNI port 443 multiplexing** (share port 443 across multiple proxy protocols and panel HTTPS with wildcard SNI, fallback, and zero-downtime hot reload).
 - **Automated TLS Certificates**: Supports self-signed certs, existing server certs, or automatic ACME issuance & renewal via sing-box (HTTP, Cloudflare, and Aliyun DNS).
-- **Flexible Relay & Traffic Forwarding**: TCP / UDP port forwarding, encrypted tunnels, and multi-hop chains powered by GOST, realm, and nftables with real client IP passthrough, inbound allowlists, bidirectional relay/rule rename sync, and per-rule traffic accounting.
+- **Flexible Relay & Traffic Forwarding**: TCP / UDP port forwarding, encrypted tunnels, multi-hop chains, and **multi-entrance DNS auto-failover** (Cloudflare A-record health probing & automatic failover) powered by GOST, realm, and nftables with real client IP passthrough, inbound allowlists, bidirectional relay/rule rename sync, and per-rule traffic accounting.
 - **External Node & Source Import**: Paste share links, Clash / sing-box / Surge configs, or remote subscription URLs to attach relays and include them in subscriptions.
-- **Sub-Store-Style Subscriptions & Anti-Sharing**: Bundle, filter, deduplicate, rename, and script nodes in reusable **Node Groups** with **independent direct vs. relay line selection**. Organize large deployments with **independent subscription groups, custom tags, pinning, multi-dimensional filters & sorting, expiry warnings, drag-and-drop ordering, one-click cloning, and batch enable/disable/extend/set-group/reset/tag actions**. Auto-detects client formats (Clash / Mihomo, sing-box, Surge, Shadowrocket, Loon, Quantumult X, Base64), supports per-subscription credentials, quotas, and expiry (including per-subscription Xray Shadowsocks / SS2022 metering), plus **cross-node concurrent online IP limits (alert / auto-resume temp suspend / auto-disable) and 24h subscription pull access logs & IP caps**.
+- **Sub-Store-Style Subscriptions & Anti-Sharing**: Bundle, filter, deduplicate, rename, and script nodes in reusable **Node Groups** with **independent direct vs. relay line selection** and **chained proxy auto-select (`url-test`) for relay groups**. Organize large deployments with **independent subscription groups, custom tags, pinning, multi-dimensional filters & sorting, expiry warnings, drag-and-drop ordering, one-click cloning, and batch enable/disable/extend/set-group/reset/tag actions**. Auto-detects client formats (Clash / Mihomo, sing-box, Surge, Shadowrocket, Loon, Quantumult X, Base64), supports per-subscription credentials, quotas, and expiry (including per-subscription Xray Shadowsocks / SS2022 metering), plus **cross-node concurrent online IP limits (alert / auto-resume temp suspend / auto-disable) and 24h subscription pull access logs & IP caps**.
 - **Lightweight Multi-User Support**: Create normal users with independent relay tunnel quotas (traffic cap, monthly reset day, max rules, expiry) and assigned subscriptions. Users see a clean self-service portal (`Forwards` & `My Subscriptions`); over-quota or expired rules pause automatically and resume on reset.
 - **Latency & Return-Route Monitoring**: Scheduled multi-ISP latency/loss probing, return route detection (CN2 GIA / 9929 / CMIN2), trend charts, and Telegram / Webhook alerts.
 - **Public Status Page & Panel Federation**: Built-in public status page (customizable themes, hides IPs and protocols) plus cross-panel federated server sharing.
@@ -103,7 +103,29 @@ No installation needed — open the **[FLYX Live Demo](https://kure29.github.io/
 
 ---
 
+## 🤝 Infrastructure Support
+
+<table>
+  <tr>
+    <td align="center" valign="middle" width="280">
+      <a href="https://www.vultr.com/">
+        <img src="https://upload.wikimedia.org/wikipedia/en/b/b6/Vultr_Logo_2026.svg" alt="Vultr" width="175" />
+      </a>
+    </td>
+    <td align="center" valign="middle" width="280">
+      <a href="https://ciallonet.works/aff.php?aff=215">
+        <img src="https://ciallonet.works/templates/lagom2/assets/img/logo/logo_small.878582245.png" alt="Ciallo Network" width="140" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+- Thanks to [Vultr](https://www.vultr.com/) for providing cloud infrastructure credits through its Open Source Credits Program to support the open-source development and maintenance of FLYX.
+- Thanks to [Ciallo Network](https://ciallonet.works/aff.php?aff=215) for sponsoring a server for FLYX.
+
 ## ⭐ Support the Project (USDT)
+
+Thank you to [@AEFSX](https://github.com/AEFSX) for donating a server to FLYX.
 
 | Network | Address |
 | --- | --- |
