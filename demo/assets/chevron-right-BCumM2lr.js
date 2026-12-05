@@ -1,0 +1,1 @@
+import{Fi as e}from"./index-DWLs8X5c.js";var t=e(`chevron-right`,[[`path`,{d:`m9 18 6-6-6-6`,key:`mthhwq`}]]);export{t};

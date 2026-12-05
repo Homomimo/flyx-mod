@@ -1,0 +1,1 @@
+import{Wi as e,qi as t}from"./index-DWLs8X5c.js";import{D as n,t as r}from"./CartesianChart-DpbfMdM8.js";var i=t(e()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(r,{chartName:`LineChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:n,categoricalChartProps:e,ref:t}));export{o as t};
