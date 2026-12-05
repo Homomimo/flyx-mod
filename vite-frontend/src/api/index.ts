@@ -348,6 +348,34 @@ export const getTunnelList = () =>
   Network.post<TunnelApiItem[]>("/tunnel/list");
 export const getTunnelById = (id: number) =>
   Network.post<TunnelApiItem>("/tunnel/get", { id });
+export interface TunnelEntryFailoverConfig {
+  enabled: boolean;
+  domain?: string;
+  zoneId?: string;
+  port?: number;
+  state?: {
+    activeIP?: string;
+    lastCheckAt?: number;
+    lastSwitchAt?: number;
+    error?: string;
+    entries?: {
+      nodeId: number;
+      name: string;
+      ip: string;
+      reachable: boolean;
+    }[];
+  } | null;
+}
+export const getTunnelEntryFailover = (id: number) =>
+  Network.post<TunnelEntryFailoverConfig>("/tunnel/entry-failover/get", { id });
+export const saveTunnelEntryFailover = (data: {
+  tunnelId: number;
+  enabled: boolean;
+  domain?: string;
+  zoneId?: string;
+  apiToken?: string;
+  port?: number;
+}) => Network.post("/tunnel/entry-failover/save", data);
 export const updateTunnel = (data: TunnelMutationPayload) =>
   Network.post("/tunnel/update", data, { timeout: 120_000 });
 export const deleteTunnel = (id: number) =>
@@ -884,6 +912,7 @@ export interface SubPipeline {
   chainNoneNames: string[];
   /** Relay nodes stay out of the node lists; they are only in the relay group. */
   chainHideRelays: boolean;
+  chainRelayAuto: boolean;
   /** Per chain source (by id): only nodes whose original name matches take its role. */
   chainSourceFilters?: Record<string, string>;
   /** A chain source's nodes that end up without a role are left out. */

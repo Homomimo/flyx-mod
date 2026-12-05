@@ -75,6 +75,10 @@ type Handler struct {
 	notifier      *notifier
 	bestExit      *bestExitManager
 	subRates      subscriptionRateHub
+
+	entryFailoverLocks  [32]sync.Mutex
+	entryFailoverStates sync.Map
+
 	// statusLive and statusCache serve the public status page.
 	statusLive  *statusLiveStore
 	statusCache *statusPageCache
@@ -370,6 +374,8 @@ func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("/api/v1/tunnel/batch-delete-with-forwards", h.tunnelBatchDeleteWithForwards)
 	mux.HandleFunc("/api/v1/tunnel/diagnose", h.tunnelDiagnose)
 	mux.HandleFunc("/api/v1/tunnel/diagnose/stream", h.tunnelDiagnoseStream)
+	mux.HandleFunc("/api/v1/tunnel/entry-failover/get", h.tunnelEntryFailoverGet)
+	mux.HandleFunc("/api/v1/tunnel/entry-failover/save", h.tunnelEntryFailoverSave)
 	mux.HandleFunc("/api/v1/tunnel/update-order", h.tunnelUpdateOrder)
 	mux.HandleFunc("/api/v1/tunnel/batch-delete", h.tunnelBatchDelete)
 	mux.HandleFunc("/api/v1/tunnel/batch-redeploy", h.tunnelBatchRedeploy)
