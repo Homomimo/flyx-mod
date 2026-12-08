@@ -4,6 +4,16 @@
 
 完整的提交记录见 [GitHub Releases](https://github.com/Homomimo/flyx-mod/releases)。
 
+## 3.12.1.1
+
+2026-12-08
+
+- **同步上游 3.12.1**，Mihomo 订阅支持自建和导入的 VLESS XHTTP 与 Snell v1–v6，含 Snell v6 的 `unshaped` 模式和 ShadowTLS 配置。Stash 和 Shadowrocket 继续按各自的兼容规则导出。
+- 新建或编辑入站时，留空端口会从服务器配置的可用范围自动分配，优先选择未占用的非特权端口。手填范围外的端口会收到提示。
+- 修复 GOST Agent 多路复用的域名会话复用和并发重连。TCP 监听默认禁用 MPTCP，TLS 监听使用异步握手，避免慢连接阻塞其他客户端。
+- 保留普通用户单入口监听 IP、Xray REALITY 兼容、仅显示上下行的实时速率、管理员访问 SNI、流量峰值防护和 DNS 故障切换。安装和升级沿用 `Homomimo/flyx-mod`，镜像使用 `ghcr.io/homomimo/`。
+- **升级** 从 `3.12.0.1` 更新面板即可使用新版订阅导出和入站端口分配。再升级节点 Agent，可获得 GOST 的多路复用、MPTCP 默认设置和 TLS 握手修复。
+
 ## 3.12.0.1
 
 2026-12-05
@@ -79,6 +89,15 @@
 - **访问 SNI**：管理员可在分享订阅的流量统计中按时段查看域名和 TLS 握手次数。数据保存在自建 Linux 节点，默认保留 30 天。
 - **安装来源**：安装脚本、面板升级和 Agent 安装指令使用 `Homomimo/flyx-mod` 的发行包，镜像使用 `ghcr.io/homomimo/`。保留现有服务名、安装路径和容器挂载，并识别 `kure29` 和 `seren233` 的旧部署。
 - **升级** 请升级面板和参与实时速率、SNI 统计的节点 Agent。SNI 采集需要支持 NFLOG 的 nftables、Python 3、SQLite 和 `libnetfilter_log`。
+
+## 3.12.1
+
+2026-12-07
+
+- **Mihomo 订阅放行 VLESS XHTTP 与 Snell v1–v6**：Clash / Mihomo 订阅（`format=clash`）现在完整输出自建与导入的 **VLESS + XHTTP**（`network: xhttp`、`xhttp-opts`）以及 **Snell v1–v6**（含 v6 `mode: unshaped` 与 Snell + ShadowTLS 的 `obfs-opts`）；Stash（含模板）与 Shadowrocket 继续过滤 Mihomo 专用项以保持兼容（[#39](https://github.com/kure29/flyx/issues/39)、[#43](https://github.com/kure29/flyx/pull/43)）。见 [订阅与分享](./guide/subscription.md) 与 [内核与协议](./guide/kernels.md#客户端和出站)。
+- **新建入站按服务器端口范围自动分配端口**：新建或编辑入站留空端口随机分配时，后端改为从所选服务器配置的「可用端口」范围内挑选未占用端口（支持逗号分隔的单端口与区间，优先分配 `≥1024` 端口），不再固定在 `20000-59999` 随机；前端端口输入框同步展示当前服务器的端口范围，并在手动填写范围外端口时给出非阻塞提醒（[#40](https://github.com/kure29/flyx/pull/40)）。
+- **节点 Agent（GOST）稳定性与兼容性修复**：修复 `mtls` / `mtcp` / `mws`(`mwss`) 多路复用 Dialer 的域名会话 key 不一致与并发重连竞争问题（避免建连后 0 字节立即断开报 `unrecognized connection`）；在 Go 1.25 下默认禁用 TCP listener 的 MPTCP 监听（与上游 GOST 3.3.3 一致）；将 `listener/tls` 的 `silentTLSListener` 改为异步握手并输出 Debug 握手日志，避免慢连接或非 TLS 探测阻塞其他客户端接入（[#41](https://github.com/kure29/flyx/pull/41)）。
+- **升级**：升级面板即可使用按服务器端口范围自动分配入站端口以及 Mihomo 订阅的 VLESS XHTTP / Snell v1–v6 输出；**如需获得节点侧 GOST 多路复用重连、默认禁用 MPTCP 与异步 TLS 握手修复，请同步升级节点 Agent**（未升级的旧版 Agent 仍可正常运行）。
 
 ## 3.12.0
 
